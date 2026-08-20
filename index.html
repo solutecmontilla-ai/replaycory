@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RETO RASTREADOR — 19 y 20 de agosto, 6:00 PM (Guatemala)</title>
+<meta name="description" content="Replay del Reto Rastreador: las 2 clases grabadas del 19 y 20 de agosto, con Profit Hour. Acceso gratuito por tiempo limitado.">
+<meta property="og:title" content="RETO RASTREADOR — Replay de las 2 clases">
+<meta property="og:description" content="Replay Clase 1: cómo rastrear oportunidades de $100–$200 en 60 minutos. Replay Clase 2: cómo hacer $10 mil dólares en 3 meses. Grabadas el 19 y 20 de agosto.">
+<meta property="og:image" content="https://img.youtube.com/vi/jugYUPnSgzo/maxresdefault.jpg">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   RETO RASTREADOR — hoja de estilos
+   Marca: verde neón / negro / blanco
+   ============================================================ */
+:root{
+  --bg:#000000;
+  --bg-2:#0a0a0a;
+  --bg-3:#111111;
+  --line:rgba(255,255,255,.12);
+  --white:#ffffff;
+  --muted:#a8a8a8;
+  --green:#8DC63F;
+  --green-lt:#A9E23C;
+  --neon:#B4FF39;
+  --radius:14px;
+  --max:1160px;
+  --font-h:'Anton', 'Arial Narrow', Impact, sans-serif;
+  --font-b:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  background:var(--bg);color:var(--white);font-family:var(--font-b);
+  line-height:1.6;overflow-x:hidden;
+  background-image:
+    radial-gradient(900px 500px at 50% -10%, rgba(141,198,63,.16), transparent 60%),
+    radial-gradient(700px 400px at 100% 100%, rgba(141,198,63,.07), transparent 60%);
+  background-attachment:fixed;
+}
+img,svg{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button,input,select{font-family:inherit;font-size:inherit}
+.wrap{width:100%;max-width:var(--max);margin:0 auto;padding:0 22px}
+.hidden{display:none !important}
+
+/* ---------- Grano / textura sutil ---------- */
+body::after{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.035;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.layer{position:relative;z-index:2}
+
+/* ---------- LOGO ---------- */
+.logo{display:block;width:-moz-fit-content;width:fit-content;text-align:left;line-height:1;user-select:none}
+.logo .reto{
+  font-family:var(--font-h);letter-spacing:.22em;color:var(--white);
+  font-size:clamp(13px,2.4vw,22px);margin-bottom:.28em;padding-left:.1em;
+}
+.logo .word{
+  font-family:var(--font-h);color:var(--white);
+  font-size:clamp(34px,7.6vw,72px);letter-spacing:.012em;
+  display:flex;align-items:center;justify-content:center;gap:.01em;white-space:nowrap;
+}
+.logo .word .tgt{
+  width:.78em;height:.78em;margin:0 .015em;flex:none;
+  transform:translateY(.015em);
+}
+.logo .swash{width:88%;margin:.2em auto 0;height:auto;display:block}
+.logo--sm .word{font-size:clamp(22px,4.4vw,30px)}
+.logo--sm .reto{font-size:11px}
+.logo--sm .swash{margin-top:.15em}
+
+/* ---------- TOPBAR ---------- */
+.topbar{
+  position:sticky;top:0;z-index:60;background:rgba(0,0,0,.82);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.topbar .inner{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 22px;max-width:var(--max);margin:0 auto}
+.topbar .meta{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);text-align:right}
+.topbar .meta b{color:var(--neon);font-weight:700}
+@media(max-width:640px){.topbar .meta{font-size:10px}}
+
+/* ---------- BOTONES ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  padding:17px 34px;border-radius:999px;border:2px solid transparent;
+  font-weight:800;letter-spacing:.06em;text-transform:uppercase;font-size:15px;
+  cursor:pointer;transition:transform .18s ease, box-shadow .25s ease, background .2s ease, color .2s ease;
+  text-align:center;
+}
+.btn:active{transform:scale(.97)}
+.btn-green{background:var(--neon);color:#000;box-shadow:0 0 0 rgba(180,255,57,.5)}
+.btn-green:hover{box-shadow:0 10px 40px rgba(180,255,57,.42);transform:translateY(-2px)}
+.btn-ghost{background:transparent;color:var(--white);border-color:rgba(255,255,255,.28)}
+.btn-ghost:hover{border-color:var(--neon);color:var(--neon)}
+.btn-wa{background:#25D366;color:#062d16}
+.btn-wa:hover{transform:translateY(-2px);box-shadow:0 10px 34px rgba(37,211,102,.35)}
+.btn-block{width:100%}
+.btn[disabled]{opacity:.42;cursor:not-allowed;transform:none !important;box-shadow:none !important}
+.btn-xl{padding:22px 44px;font-size:18px}
+@media(max-width:520px){.btn{padding:15px 22px;font-size:13.5px}.btn-xl{padding:19px 24px;font-size:15.5px}}
+
+/* ---------- HERO ---------- */
+.hero{padding:64px 0 40px;text-align:center;position:relative}
+.badge{
+  display:inline-flex;align-items:center;gap:9px;border:1px solid rgba(180,255,57,.42);
+  background:rgba(141,198,63,.09);color:var(--neon);border-radius:999px;
+  padding:8px 18px;font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;
+}
+.badge .dot{width:8px;height:8px;border-radius:50%;background:var(--neon);animation:pulse 1.8s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.75)}}
+.hero h1{
+  font-family:var(--font-h);font-size:clamp(30px,5.6vw,58px);line-height:1.02;
+  letter-spacing:.005em;margin:26px auto 16px;max-width:22ch;text-transform:uppercase;
+}
+.hero h1 em{font-style:normal;color:var(--neon)}
+.hero .lead{color:var(--muted);max-width:60ch;margin:0 auto;font-size:clamp(15px,2.1vw,18px)}
+.datebar{
+  display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:30px auto 0;
+}
+.pill{
+  border:1px solid var(--line);background:var(--bg-2);border-radius:999px;
+  padding:11px 20px;font-size:13.5px;font-weight:600;display:flex;align-items:center;gap:9px;
+}
+.pill svg{width:16px;height:16px;flex:none}
+.pill b{color:var(--neon)}
+
+/* ---------- COUNTDOWN ---------- */
+.count{display:flex;gap:10px;justify-content:center;margin:34px auto 0;flex-wrap:wrap}
+.count .u{
+  min-width:82px;background:var(--bg-2);border:1px solid var(--line);border-radius:12px;padding:14px 8px;
+}
+.count .n{font-family:var(--font-h);font-size:clamp(26px,4.6vw,38px);color:var(--neon);line-height:1}
+.count .l{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-top:6px}
+@media(max-width:430px){
+  .count{gap:7px}
+  .count .u{min-width:0;flex:1 1 0;padding:12px 4px}
+  .count .l{font-size:9px;letter-spacing:.08em}
+}
+#countLive{display:none;color:var(--neon);font-weight:800;letter-spacing:.18em;text-transform:uppercase;margin-top:26px}
+
+/* ---------- SECCIONES ---------- */
+section{padding:56px 0}
+.eyebrow{color:var(--neon);font-size:12px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;margin-bottom:12px}
+h2.sec{font-family:var(--font-h);font-size:clamp(26px,4.6vw,42px);text-transform:uppercase;line-height:1.06;margin-bottom:14px}
+.sec-sub{color:var(--muted);max-width:62ch}
+
+/* ---------- QUÉ VAS A VER ---------- */
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:32px}
+.card{
+  background:var(--bg-2);border:1px solid var(--line);border-radius:var(--radius);padding:26px;
+  transition:border-color .25s ease, transform .25s ease;
+}
+.card:hover{border-color:rgba(180,255,57,.5);transform:translateY(-3px)}
+.card .num{font-family:var(--font-h);font-size:34px;color:rgba(180,255,57,.35);line-height:1}
+.card h3{font-size:17px;font-weight:800;margin:10px 0 8px}
+.card p{color:var(--muted);font-size:14.5px}
+
+/* ---------- AULA / CLASES ---------- */
+.aula-head{text-align:center;margin-bottom:34px}
+.hola{color:var(--neon);font-weight:800;letter-spacing:.16em;text-transform:uppercase;font-size:12.5px}
+.steps{display:flex;align-items:center;justify-content:center;gap:0;margin:26px auto 0;max-width:420px}
+.step{display:flex;align-items:center;gap:10px;flex:1}
+.step .bullet{
+  width:34px;height:34px;border-radius:50%;border:2px solid rgba(255,255,255,.22);
+  display:grid;place-items:center;font-weight:800;font-size:14px;color:var(--muted);flex:none;
+}
+.step.on .bullet{border-color:var(--neon);color:var(--neon)}
+.step.done .bullet{background:var(--neon);border-color:var(--neon);color:#000}
+.step .lbl{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.step.on .lbl,.step.done .lbl{color:var(--white)}
+.step .bar{height:2px;background:rgba(255,255,255,.16);flex:1;min-width:18px}
+.step.done .bar{background:var(--neon)}
+
+.clase{
+  background:var(--bg-2);border:1px solid var(--line);border-radius:20px;overflow:hidden;margin-bottom:26px;
+  transition:border-color .3s ease;
+}
+.clase.activa{border-color:rgba(180,255,57,.45)}
+.clase-top{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:20px 24px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.clase-top .t{display:flex;align-items:center;gap:14px}
+.clase-top .k{
+  font-family:var(--font-h);font-size:26px;color:var(--neon);line-height:1;
+  border:2px solid rgba(180,255,57,.4);border-radius:10px;padding:8px 12px;
+}
+.clase-top h3{font-family:var(--font-h);font-size:clamp(18px,3.2vw,25px);text-transform:uppercase;line-height:1.1}
+.clase-top .d{font-size:12px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin-top:3px}
+.tag{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;padding:7px 13px;border-radius:999px}
+.tag-open{background:rgba(180,255,57,.14);color:var(--neon);border:1px solid rgba(180,255,57,.4)}
+.tag-done{background:var(--neon);color:#000}
+
+.clase-body{padding:24px}
+.videobox{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+.videobox iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.ph{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;color:var(--muted);gap:10px}
+.ph .ico{width:56px;height:56px;opacity:.65;margin:0 auto}
+
+.cta-zone{margin-top:26px;padding:26px;border-radius:16px;background:linear-gradient(180deg,rgba(141,198,63,.12),rgba(141,198,63,.03));border:1px solid rgba(180,255,57,.32);text-align:center}
+.cta-zone h4{font-family:var(--font-h);font-size:clamp(20px,3.8vw,30px);text-transform:uppercase;margin-bottom:8px}
+.cta-zone p{color:var(--muted);max-width:52ch;margin:0 auto 20px;font-size:14.5px}
+.cta-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+
+/* ---------- WHATSAPP FLOTANTE ---------- */
+.wa-float{
+  position:fixed;right:18px;bottom:18px;z-index:80;background:#25D366;color:#fff;
+  width:58px;height:58px;border-radius:50%;display:grid;place-items:center;
+  box-shadow:0 8px 30px rgba(37,211,102,.45);transition:transform .2s ease;
+}
+.wa-float:hover{transform:scale(1.08)}
+.wa-float svg{width:30px;height:30px}
+
+/* ---------- TOAST ---------- */
+.toast{
+  position:fixed;left:50%;bottom:26px;transform:translate(-50%,120%);z-index:120;
+  background:#fff;color:#000;font-weight:700;font-size:14px;padding:14px 22px;border-radius:999px;
+  box-shadow:0 12px 40px rgba(0,0,0,.5);transition:transform .35s cubic-bezier(.2,.9,.3,1.2);max-width:90vw;text-align:center;
+}
+.toast.show{transform:translate(-50%,0)}
+
+/* ---------- FOOTER ---------- */
+footer{border-top:1px solid var(--line);padding:34px 0;text-align:center;color:#5f5f5f;font-size:12.5px}
+footer .logo{margin-bottom:16px;opacity:.85}
+
+</style>
+</head>
+<body>
+
+<!-- ===================== TOPBAR ===================== -->
+<header class="topbar layer">
+  <div class="inner">
+    <div class="logo logo--sm" aria-label="Reto Rastreador">
+      <div class="reto">RETO</div>
+      <div class="word">RASTREAD<svg class="tgt" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="30" fill="none" stroke="#B4FF39" stroke-width="9"/><circle cx="50" cy="50" r="9" fill="#B4FF39"/><path d="M50 2v22M50 76v22M2 50h22M76 50h22" stroke="#B4FF39" stroke-width="9" stroke-linecap="butt"/></svg>R</div>
+      <svg class="swash" viewBox="0 0 600 34" aria-hidden="true"><path d="M4 26C60 14 150 6 300 7c130 1 220 8 296 15-70-2-160-5-296-4C170 19 78 22 4 26z" fill="#8DC63F"/></svg>
+    </div>
+    <div class="meta"><b>Replay</b> · clases del 19 y 20 de agosto</div>
+  </div>
+</header>
+
+<main class="layer">
+
+<!-- ===================== VISTA 1: LANDING ===================== -->
+<div id="vistaLanding">
+
+  <section class="hero">
+    <div class="wrap">
+      <div class="badge"><span class="dot"></span> Replay disponible solo hasta medianoche</div>
+
+      <div class="logo" style="margin:34px auto 6px" aria-label="Reto Rastreador">
+        <div class="reto">RETO</div>
+        <div class="word">RASTREAD<svg class="tgt" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="30" fill="none" stroke="#B4FF39" stroke-width="9"/><circle cx="50" cy="50" r="9" fill="#B4FF39"/><path d="M50 2v22M50 76v22M2 50h22M76 50h22" stroke="#B4FF39" stroke-width="9"/></svg>R</div>
+        <svg class="swash" viewBox="0 0 600 34" aria-hidden="true"><path d="M4 26C60 14 150 6 300 7c130 1 220 8 296 15-70-2-160-5-296-4C170 19 78 22 4 26z" fill="#8DC63F"/></svg>
+      </div>
+
+      <h1>Mira el <em>replay</em> de las dos clases</h1>
+
+      <div class="datebar" style="margin-top:24px">
+        <div class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="#B4FF39" stroke-width="2"><path d="M15 10l4.5-2.6v9.2L15 14"/><rect x="3" y="6" width="12" height="12" rx="2"/></svg> <b>Replay</b> de las 2 clases</div>
+        <div class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="#B4FF39" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 11h18"/></svg> Grabadas el <b>19 y 20</b> de agosto</div>
+        <div class="pill"><svg viewBox="0 0 24 24" fill="none" stroke="#B4FF39" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> Míralo <b>a tu ritmo</b></div>
+      </div>
+
+      <p style="margin:30px auto 0;font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-weight:700" id="lblCierre">El replay se cierra hoy a la medianoche</p>
+
+      <div class="count" id="count">
+        <div class="u"><div class="n" id="cD">00</div><div class="l">Días</div></div>
+        <div class="u"><div class="n" id="cH">00</div><div class="l">Horas</div></div>
+        <div class="u"><div class="n" id="cM">00</div><div class="l">Min</div></div>
+        <div class="u"><div class="n" id="cS">00</div><div class="l">Seg</div></div>
+      </div>
+      <div id="countLive">El replay ya cerró</div>
+
+      <div style="margin-top:34px">
+        <button id="btnVerReplay" class="btn btn-green btn-xl">Ver los replays gratis</button>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- ===================== VISTA 3: REPLAY CERRADO ===================== -->
+<div id="vistaCerrado" class="hidden">
+  <section style="padding:90px 0;text-align:center">
+    <div class="wrap">
+      <div class="logo" style="margin:0 auto 34px" aria-hidden="true">
+        <div class="reto">RETO</div>
+        <div class="word">RASTREAD<svg class="tgt" viewBox="0 0 100 100"><circle cx="50" cy="50" r="30" fill="none" stroke="#B4FF39" stroke-width="9"/><circle cx="50" cy="50" r="9" fill="#B4FF39"/><path d="M50 2v22M50 76v22M2 50h22M76 50h22" stroke="#B4FF39" stroke-width="9"/></svg>R</div>
+        <svg class="swash" viewBox="0 0 600 34"><path d="M4 26C60 14 150 6 300 7c130 1 220 8 296 15-70-2-160-5-296-4C170 19 78 22 4 26z" fill="#8DC63F"/></svg>
+      </div>
+      <h2 class="sec">El replay ya cerró</h2>
+      <p class="sec-sub" style="margin:0 auto 28px">Las grabaciones del Reto Rastreador estuvieron disponibles hasta la medianoche. Si llegaste tarde y quieres saber cuándo abre el próximo, escríbenos.</p>
+      <a class="btn btn-wa btn-xl" id="btnSoporteCerrado" href="#" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" style="width:19px;height:19px"><path d="M17.5 14.4c-.3-.2-1.8-.9-2-1-.3-.1-.5-.2-.7.1-.2.3-.7 1-.9 1.2-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.6c.1-.2.2-.3.3-.5s0-.4 0-.6c-.1-.2-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.1 1.1-1.1 2.7s1.2 3.1 1.3 3.3c.2.2 2.3 3.5 5.6 4.9.8.3 1.4.5 1.9.7.8.2 1.5.2 2.1.1.6-.1 1.8-.7 2.1-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.2-.6-.4zM12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.4 1.3 4.9L2 22l5.3-1.4c1.4.8 3 1.2 4.7 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2z"/></svg>
+        Escríbeme por WhatsApp
+      </a>
+    </div>
+  </section>
+</div>
+
+<!-- ===================== VISTA 2: AULA ===================== -->
+<div id="vistaAula" class="hidden">
+  <section style="padding-top:44px">
+    <div class="wrap">
+
+      <div class="aula-head">
+        <div class="hola" id="saludo">Bienvenido</div>
+        <h2 class="sec" style="margin-top:10px">Replay del reto</h2>
+        <p class="sec-sub" style="margin:0 auto">Estas son las grabaciones de las dos clases en vivo. Ya puedes ver ambos replays.</p>
+
+        <div class="steps" id="steps">
+          <div class="step on" id="st1"><div class="bullet">1</div><div class="lbl">Replay 1</div><div class="bar"></div></div>
+          <div class="step on" id="st2"><div class="bullet">2</div><div class="lbl">Replay 2</div></div>
+        </div>
+      </div>
+
+      <!-- ---------- CLASE 1 ---------- -->
+      <article class="clase activa" id="clase1">
+        <div class="clase-top">
+          <div class="t">
+            <div class="k">01</div>
+            <div>
+              <h3>Cómo rastrear oportunidades de $100–$200 dólares</h3>
+              <div class="d">Replay · Clase 1 grabada el 19 de agosto</div>
+              <div class="d" style="text-transform:none;letter-spacing:0;color:#8f8f8f;margin-top:5px">En solo 60 minutos con Profit Hour, con $25,000 dólares que no salen de tu bolsillo.</div>
+            </div>
+          </div>
+          <div class="tag tag-open" id="tag1">Replay disponible</div>
+        </div>
+        <div class="clase-body">
+          <div class="videobox" id="box1">
+            <div class="ph" id="ph1">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#B4FF39" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><path d="M10 8l6 4-6 4V8z"/></svg>
+              <div>Cargando el replay de la Clase 1…</div>
+            </div>
+          </div>
+
+        </div>
+      </article>
+
+      <!-- ---------- CLASE 2 ---------- -->
+      <article class="clase activa" id="clase2">
+        <div class="clase-top">
+          <div class="t">
+            <div class="k">02</div>
+            <div>
+              <h3>Cómo hacer $10 mil dólares en 3 meses</h3>
+              <div class="d">Replay · Clase 2 grabada el 20 de agosto</div>
+              <div class="d" style="text-transform:none;letter-spacing:0;color:#8f8f8f;margin-top:5px">Con Profit Hour.</div>
+            </div>
+          </div>
+          <div class="tag tag-open" id="tag2">Replay disponible</div>
+        </div>
+        <div class="clase-body">
+
+          <div id="open2">
+            <div class="videobox" id="box2">
+              <div class="ph" id="ph2">
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#B4FF39" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><path d="M10 8l6 4-6 4V8z"/></svg>
+                <div>Cargando el replay de la Clase 2…</div>
+              </div>
+            </div>
+
+            <div class="cta-zone">
+              <h4>Ya viste Profit Hour completo</h4>
+              <p>Ya sabes cómo se rastrea la oportunidad y cómo se construyen los 3 meses. Si quieres aplicarlo con acompañamiento, este es el momento. Y si te queda una duda antes de decidir, escríbenos.</p>
+              <div class="cta-btns">
+                <a class="btn btn-green btn-xl" id="btnComprar" href="#" target="_blank" rel="noopener">Comprar ahora</a>
+                <a class="btn btn-wa" id="btnSoporte2" href="#" target="_blank" rel="noopener">
+                  <svg viewBox="0 0 24 24" fill="currentColor" style="width:19px;height:19px"><path d="M17.5 14.4c-.3-.2-1.8-.9-2-1-.3-.1-.5-.2-.7.1-.2.3-.7 1-.9 1.2-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.6c.1-.2.2-.3.3-.5s0-.4 0-.6c-.1-.2-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.1 1.1-1.1 2.7s1.2 3.1 1.3 3.3c.2.2 2.3 3.5 5.6 4.9.8.3 1.4.5 1.9.7.8.2 1.5.2 2.1.1.6-.1 1.8-.7 2.1-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.2-.6-.4zM12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.4 1.3 4.9L2 22l5.3-1.4c1.4.8 3 1.2 4.7 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2z"/></svg>
+                  Hablar por WhatsApp
+                </a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </article>
+
+      <div style="text-align:center;margin-top:10px">
+        <button class="btn btn-ghost" id="btnSalir" style="font-size:12px;padding:11px 20px">Salir del replay</button>
+      </div>
+
+    </div>
+  </section>
+</div>
+
+</main>
+
+<footer class="layer">
+  <div class="wrap">
+    <div class="logo logo--sm" style="margin:0 auto" aria-hidden="true">
+      <div class="reto">RETO</div>
+      <div class="word">RASTREAD<svg class="tgt" viewBox="0 0 100 100"><circle cx="50" cy="50" r="30" fill="none" stroke="#B4FF39" stroke-width="9"/><circle cx="50" cy="50" r="9" fill="#B4FF39"/><path d="M50 2v22M50 76v22M2 50h22M76 50h22" stroke="#B4FF39" stroke-width="9"/></svg>R</div>
+      <svg class="swash" viewBox="0 0 600 34"><path d="M4 26C60 14 150 6 300 7c130 1 220 8 296 15-70-2-160-5-296-4C170 19 78 22 4 26z" fill="#8DC63F"/></svg>
+    </div>
+    <p style="max-width:70ch;margin:0 auto 12px;line-height:1.6">Operar en los mercados financieros implica riesgo de pérdida. Los resultados mostrados son ejemplos y no constituyen una promesa de rendimiento ni asesoría financiera personalizada. Cada persona es responsable de sus propias decisiones de inversión.</p>
+    <p>© <span id="year"></span> Reto Rastreador. Todos los derechos reservados.</p>
+  </div>
+</footer>
+
+<a class="wa-float" id="waFloat" href="#" target="_blank" rel="noopener" aria-label="Soporte por WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.2-1.8-.9-2-1-.3-.1-.5-.2-.7.1-.2.3-.7 1-.9 1.2-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.6c.1-.2.2-.3.3-.5s0-.4 0-.6c-.1-.2-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.1 1.1-1.1 2.7s1.2 3.1 1.3 3.3c.2.2 2.3 3.5 5.6 4.9.8.3 1.4.5 1.9.7.8.2 1.5.2 2.1.1.6-.1 1.8-.7 2.1-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.2-.6-.4zM12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.4 1.3 4.9L2 22l5.3-1.4c1.4.8 3 1.2 4.7 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2z"/></svg>
+</a>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============================================================================
+   ⚙️  CONFIGURACIÓN — CAMBIA SOLO ESTE BLOQUE
+   ============================================================================ */
+var CONFIG = {
+
+  /* 1) VIDEOS DE YOUTUBE ----------------------------------------------------
+     Pega SOLO el ID del video (lo que va después de "watch?v=").
+     Ejemplo: https://www.youtube.com/watch?v=dQw4w9WgXcQ  →  "dQw4w9WgXcQ"
+     Déjalo vacío ("") mientras no tengas el video: se ve un aviso elegante. */
+  videoClase1: "jugYUPnSgzo",
+  videoClase2: "5VGvqSOJq-s",
+
+  /* 2) WHATSAPP DE SOPORTE --------------------------------------------------
+     Número con código de país, SOLO dígitos, sin +, sin espacios, sin guiones.
+     Ejemplo Guatemala: "50212345678" */
+  whatsapp: "50200000000",
+  mensajeWhatsapp: "Hola, estoy en el Reto Rastreador y tengo una pregunta.",
+
+  /* 3) LINK DE COMPRA (checkout) -------------------------------------------- */
+  linkCompra: "https://TU-LINK-DE-PAGO.com",
+
+  /* 4) CIERRE DEL REPLAY (Guatemala, UTC-6) ---------------------------------
+     El replay cierra a la MEDIANOCHE de hoy 20 de agosto, o sea a las
+     00:00 del viernes 21. El contador de la portada baja hasta ese momento.
+     Si algún día quieres correrlo, cambia la fecha aquí.
+     Si NO quieres contador, déjalo vacío: cierreReplay: "" */
+  cierreReplay: "2026-08-21T00:00:00-06:00",
+
+  /* 5) REGLAS DE DESBLOQUEO -------------------------------------------------
+     porcentajeMinimo : cuánto del video grabado hay que ver para abrir la Clase 2.
+     minutosMinimos   : minutos REALES de reproducción que siempre hay que
+                        cumplir. Esto evita que alguien arrastre la barra hasta
+                        el final para saltarse la clase.
+     minutosEnVivo    : cuando la Clase 1 es una transmisión EN VIVO, YouTube no
+                        da un porcentaje confiable. En ese caso el desbloqueo se
+                        hace por minutos vistos en vivo. */
+  /* 6) ¿CERRAR EL ACCESO CUANDO LLEGUE LA MEDIANOCHE? -----------------------
+     false = el contador llega a cero pero la página sigue funcionando.
+     true  = a la medianoche se cierra el registro y el aula, y en su lugar
+             aparece un aviso con tu botón de WhatsApp. */
+  cerrarAcceso: false,
+
+  porcentajeMinimo: 0.85,
+  minutosMinimos: 10,
+  minutosEnVivo: 20
+};
+/* ==========================  FIN DE LA CONFIGURACIÓN  ====================== */
+
+
+(function(){
+  "use strict";
+
+  /* ---------- utilidades ---------- */
+  function $(id){ return document.getElementById(id); }
+  function safe(fn, name){ try{ fn(); }catch(e){ console.warn("[RR] fallo en "+name, e); } }
+
+  var TOAST_T = null;
+  function toast(msg){
+    var t = $("toast"); if(!t) return;
+    t.textContent = msg; t.classList.add("show");
+    clearTimeout(TOAST_T);
+    TOAST_T = setTimeout(function(){ t.classList.remove("show"); }, 3600);
+  }
+
+  var STORE = "reto_rastreador_v1";
+  function leer(){
+    try{ return JSON.parse(localStorage.getItem(STORE)) || null; }catch(e){ return null; }
+  }
+  function guardar(o){
+    try{ localStorage.setItem(STORE, JSON.stringify(o)); }catch(e){}
+  }
+  var estado = leer() || { clase1:false, progreso:0 };
+
+  /* ---------- año ---------- */
+  safe(function(){ $("year").textContent = new Date().getFullYear(); }, "year");
+
+  /* ---------- enlaces de WhatsApp y compra ---------- */
+  var waURL = "https://wa.me/" + String(CONFIG.whatsapp).replace(/\D/g,"") + "?text=" + encodeURIComponent(CONFIG.mensajeWhatsapp);
+  safe(function(){
+    ["waFloat","btnSoporte2","btnSoporteCerrado"].forEach(function(id){ var el=$(id); if(el) el.href = waURL; });
+    var c = $("btnComprar"); if(c) c.href = CONFIG.linkCompra;
+  }, "links");
+
+  /* ---------- cerrar el acceso cuando pasa la medianoche ---------- */
+  var yaCerrado = false;
+  function cerrarTodo(){
+    if(yaCerrado) return;
+    yaCerrado = true;
+    $("vistaLanding").classList.add("hidden");
+    $("vistaAula").classList.add("hidden");
+    $("vistaCerrado").classList.remove("hidden");
+    window.scrollTo({top:0});
+  }
+  function replayCerrado(){
+    if(!CONFIG.cerrarAcceso || !CONFIG.cierreReplay) return false;
+    return Date.now() >= new Date(CONFIG.cierreReplay).getTime();
+  }
+
+  /* ---------- contador de cierre del replay ---------- */
+  safe(function(){
+    if(!CONFIG.cierreReplay){
+      $("count").style.display = "none";
+      $("lblCierre").style.display = "none";
+      return;
+    }
+    var meta = new Date(CONFIG.cierreReplay).getTime();
+    function pad(n){ return n<10 ? "0"+n : ""+n; }
+    function tick(){
+      var d = meta - Date.now();
+      if(d <= 0){
+        $("count").style.display = "none";
+        $("lblCierre").style.display = "none";
+        $("countLive").style.display = "block";
+        if(CONFIG.cerrarAcceso) cerrarTodo();
+        return;
+      }
+      var s = Math.floor(d/1000);
+      $("cD").textContent = pad(Math.floor(s/86400));
+      $("cH").textContent = pad(Math.floor(s%86400/3600));
+      $("cM").textContent = pad(Math.floor(s%3600/60));
+      $("cS").textContent = pad(s%60);
+    }
+    tick(); setInterval(tick, 1000);
+  }, "countdown");
+
+  safe(function(){
+    $("btnVerReplay").addEventListener("click", function(){ abrirAula(true); });
+  }, "btn-ver-replay");
+
+  /* ===========================================================
+     AULA
+     =========================================================== */
+  function abrirAula(nuevo){
+    $("vistaLanding").classList.add("hidden");
+    $("vistaAula").classList.remove("hidden");
+    pintarEstado();
+    montarClase1();
+    montarClase2();
+    window.scrollTo({top:0, behavior: nuevo ? "smooth" : "auto"});
+    if(nuevo) toast("¡Listo! Ya puedes ver los dos replays.");
+  }
+
+  function pintarEstado(){
+    if(estado.clase1){
+      $("tag1").className = "tag tag-done";
+      $("tag1").textContent = "Completada";
+      $("st1").className = "step done";
+    }
+  }
+
+  /* ---------- YouTube ---------- */
+  var YT_LISTO = false, YT_COLA = [];
+  function cuandoYT(fn){
+    if(YT_LISTO) fn(); else YT_COLA.push(fn);
+  }
+  window.onYouTubeIframeAPIReady = function(){
+    YT_LISTO = true;
+    YT_COLA.forEach(function(f){ try{ f(); }catch(e){} });
+    YT_COLA = [];
+  };
+  safe(function(){
+    var s = document.createElement("script");
+    s.src = "https://www.youtube.com/iframe_api";
+    document.head.appendChild(s);
+  }, "cargar-yt-api");
+
+  function sinVideo(boxId, phId, texto){
+    var ph = $(phId);
+    if(ph) ph.innerHTML = '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#B4FF39" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><path d="M10 8l6 4-6 4V8z"/></svg><div style="max-width:34ch">'+texto+'</div>';
+  }
+
+  /* ---------- Clase 1 ---------- */
+  var p1 = null, mirado1 = 0, timer1 = null, montada1 = false, vistoSeg = 0, esLive = false;
+
+  function montarClase1(){
+    if(montada1) return;
+    montada1 = true;
+
+    if(!CONFIG.videoClase1){
+      sinVideo("box1","ph1","Falta pegar el ID del replay de la Clase 1 en la configuración (CONFIG.videoClase1).");
+      return;
+    }
+
+    var respaldo = setTimeout(function(){
+      if(!p1){
+        /* la API de YouTube no cargó: iframe simple */
+        $("box1").innerHTML = '<iframe src="https://www.youtube.com/embed/'+CONFIG.videoClase1+'?rel=0&modestbranding=1" allow="accelerometer; autoplay; clipboard-write; encrypted-media; picture-in-picture" allowfullscreen title="Replay Clase 1"></iframe>';
+      }
+    }, 9000);
+
+    cuandoYT(function(){
+      clearTimeout(respaldo);
+      $("box1").innerHTML = '<div id="yt1"></div>';
+      p1 = new YT.Player("yt1", {
+        videoId: CONFIG.videoClase1,
+        playerVars: { rel:0, modestbranding:1, playsinline:1 },
+        events: {
+          onReady: function(){ iniciarSeguimiento(); },
+          onStateChange: function(e){
+            if(e.data !== YT.PlayerState.ENDED) return;
+            /* "Terminó" solo cuenta si de verdad estuvo viendo:
+               así, arrastrar la barra hasta el final no desbloquea nada. */
+            var minSeg = CONFIG.minutosMinimos * 60;
+            try{
+              var d = p1.getDuration();
+              if(d > 0) minSeg = Math.min(minSeg, d * 0.5);
+            }catch(err){}
+            if(esLive || vistoSeg >= minSeg) completarClase1();
+            else toast("Viste solo una parte. Regresa y mira el replay completo.");
+          }
+        }
+      });
+    });
+  }
+
+  /* ¿Es transmisión en vivo? En vivo YouTube reporta un "porcentaje" que casi
+     siempre va al 100%, así que ahí el desbloqueo se mide en minutos vistos. */
+  function detectarLive(){
+    try{
+      var d = p1.getVideoData && p1.getVideoData();
+      if(d && typeof d.isLive !== "undefined") return !!d.isLive;
+    }catch(e){}
+    try{
+      /* heurística: en vivo, el tiempo actual arranca pegado al final */
+      var dur = p1.getDuration(), cur = p1.getCurrentTime();
+      if(dur > 0 && cur / dur > 0.97 && vistoSeg < 5) return true;
+    }catch(e){}
+    return false;
+  }
+
+  function iniciarSeguimiento(){
+    if(timer1) return;
+    esLive = detectarLive();
+
+    timer1 = setInterval(function(){
+      try{
+        if(!p1 || typeof p1.getDuration !== "function" || estado.clase1) return;
+
+        var reproduciendo = (p1.getPlayerState && p1.getPlayerState() === 1);
+        if(reproduciendo) vistoSeg++;
+
+        var dur = p1.getDuration();
+        var cur = p1.getCurrentTime();
+        if(!esLive && vistoSeg < 6 && dur > 0 && cur/dur > 0.97) esLive = true;
+
+        var listo = false;
+
+        if(esLive){
+          /* EN VIVO: se mide por minutos realmente vistos */
+          var metaSeg = CONFIG.minutosEnVivo * 60;
+          listo = vistoSeg >= metaSeg;
+        }else{
+          /* GRABADO: porcentaje del video + un mínimo real de reproducción */
+          if(dur > 0){
+            var r = cur / dur;
+            if(r > mirado1) mirado1 = r;
+          }
+          var minSeg = Math.min(CONFIG.minutosMinimos * 60, dur * 0.5);
+          listo = (mirado1 >= CONFIG.porcentajeMinimo) && (vistoSeg >= minSeg);
+        }
+
+        if(listo) completarClase1();
+      }catch(e){}
+    }, 1000);
+  }
+
+  function completarClase1(){
+    if(estado.clase1) return;
+    estado.clase1 = true;
+    estado.progreso = 1;
+    guardar(estado);
+    pintarEstado();
+  }
+
+  /* ---------- Clase 2 ---------- */
+  var montada2 = false;
+  function montarClase2(){
+    if(montada2) return;
+    montada2 = true;
+    if(!CONFIG.videoClase2){
+      sinVideo("box2","ph2","Falta pegar el ID del replay de la Clase 2 en la configuración (CONFIG.videoClase2).");
+      return;
+    }
+    $("box2").innerHTML = '<iframe src="https://www.youtube.com/embed/'+CONFIG.videoClase2+'?rel=0&modestbranding=1" allow="accelerometer; autoplay; clipboard-write; encrypted-media; picture-in-picture" allowfullscreen title="Replay Clase 2"></iframe>';
+  }
+
+  /* ---------- botones del aula ---------- */
+  safe(function(){
+    $("btnSalir").addEventListener("click", function(){
+      $("vistaAula").classList.add("hidden");
+      $("vistaLanding").classList.remove("hidden");
+      window.scrollTo({top:0});
+    });
+  }, "botones-aula");
+
+  /* ---------- si el replay ya cerró, muéstralo desde el inicio ---------- */
+  if(replayCerrado()) safe(cerrarTodo, "cerrado-inicio");
+
+})();
+</script>
+</body>
+</html>
